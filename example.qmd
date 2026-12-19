@@ -6,6 +6,10 @@ format:
   html: default
   revealjs:
     output-file: example-slides.html
+  pdf:
+    output-file: example.pdf
+  docx:
+    output-file: example.docx
 ---
 
 ## Executed chunk
@@ -51,7 +55,12 @@ Quarto source with its label hidden.
 ```
 
 ```{.r filename="analysis.R"}
-# the filename header replaces the label
+# the filename header replaces the label (Word and Typst keep the label)
+```
+
+```{r}
+#| filename: "chunk.R"
+# an executed chunk's filename header replaces the label too (not in Word or Typst)
 ```
 
 ## Unlabelled
