@@ -48,10 +48,19 @@ local LABELS = {
   diff = "Diff",
 }
 
+-- Whether this format prints Quarto's filename header above a block that
+-- sets `filename`. LaTeX (PDF, beamer), EPUB and Markdown do; Word and Typst
+-- print none, so there a block keeps its language label.
+local function shows_filename_header()
+  return quarto.doc.is_format("latex")
+    or quarto.doc.is_format("epub")
+    or quarto.doc.is_format("markdown")
+end
+
 -- The label for a code block, or nil when it gets none: no known language,
--- the opt-out class, or a `filename` header, as in the CSS.
+-- the opt-out class, or a filename header shown in its place, as in the CSS.
 local function label_for(block)
-  if block.attributes["filename"] ~= nil then
+  if block.attributes["filename"] ~= nil and shows_filename_header() then
     return nil
   end
   local name = nil
@@ -111,12 +120,13 @@ end
 
 -- Walk top-down so the block Quarto makes of an executed chunk that sets
 -- `#| filename:` (a DecoratedCodeBlock node) can stop the walk before its
--- code block: Quarto's own filename header replaces the label, as in the CSS.
+-- code block where Quarto's own filename header replaces the label.
+-- Tested with Quarto 1.11.9.
 return {
   {
     traverse = "topdown",
     DecoratedCodeBlock = function(node)
-      if node.filename ~= nil then
+      if node.filename ~= nil and shows_filename_header() then
         return node, false
       end
     end,
