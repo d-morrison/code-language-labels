@@ -6,6 +6,10 @@ format:
   html: default
   revealjs:
     output-file: example-slides.html
+  pdf:
+    output-file: example.pdf
+  docx:
+    output-file: example.docx
 ---
 
 ## Executed chunk

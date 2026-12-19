@@ -2,14 +2,17 @@
 
 A [Quarto](https://quarto.org/) extension that labels each highlighted code
 block with the name of its language ("R", "Python", "Julia", "Shell", ...),
-in HTML and revealjs output.
-PDF and other non-HTML formats are left untouched.
+in every output format.
 
-It is plain CSS keyed on the class Pandoc already puts on every highlighted
-block (`<pre class="sourceCode r">`), attached by a short filter.
+In HTML and revealjs it is plain CSS keyed on the class Pandoc already puts
+on every highlighted block (`<pre class="sourceCode r">`), attached by a short
+filter, and nothing is written into the page per block.
+In PDF, Word and the other formats, where no stylesheet applies, the filter
+writes the label as a small line above each block.
+In PDF it uses the `needspace` LaTeX package to keep a label on the same page
+as its block.
 It labels executed chunks and plain fences alike, and never labels chunk
 output, which carries no language class.
-Nothing is written into the page per block.
 
 ## Installation
 
@@ -37,9 +40,11 @@ or to one document's front matter.
 - **A block with a `filename`** keeps Quarto's own filename header and gets no
   second label.
   Use `filename` when a block needs a custom title.
-- **A language missing from the map** in
-  `_extensions/code-language-labels/code-language-labels.css` gets no label;
-  add a line there to cover it.
+- **A language missing from the map** gets no label.
+  To cover it, add a line to both maps:
+  the CSS rules in `_extensions/code-language-labels/code-language-labels.css`
+  (HTML formats) and the `LABELS` table in
+  `_extensions/code-language-labels/code-language-labels.lua` (other formats).
 
 ## Why not `andrewheiss/language-name`?
 
