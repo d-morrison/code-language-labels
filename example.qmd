@@ -58,6 +58,11 @@ Quarto source with its label hidden.
 # the filename header replaces the label
 ```
 
+```{r}
+#| filename: "chunk.R"
+# an executed chunk's filename header replaces the label too
+```
+
 ## Unlabelled
 
 ```

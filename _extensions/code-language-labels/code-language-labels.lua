@@ -70,6 +70,9 @@ local function latex_label(name)
   -- \needspace starts a new page unless the label and the block's first
   -- lines fit on this one, so a label never sits alone at a page's foot;
   -- \nopagebreak alone does not stop a break before a verbatim block.
+  -- 6 lines covers the label, the shaded box's padding and two code lines:
+  -- with 4, the example's three-line Quarto block still left its label alone
+  -- at the foot of page 1.
   quarto.doc.use_latex_package("needspace")
   return pandoc.RawBlock(
     "latex",
@@ -89,7 +92,9 @@ local function label_blocks(block)
   return { pandoc.Plain({ pandoc.Emph({ pandoc.Str(name) }) }), block }
 end
 
-if quarto.doc.is_format("html") then
+-- EPUB counts as an HTML format to Quarto, but the stylesheet dependency
+-- does not reach it, so it takes the written-label path below.
+if quarto.doc.is_format("html") and not quarto.doc.is_format("epub") then
   return {
     {
       Pandoc = function(doc)
@@ -104,6 +109,17 @@ if quarto.doc.is_format("html") then
   }
 end
 
+-- Walk top-down so the block Quarto makes of an executed chunk that sets
+-- `#| filename:` (a DecoratedCodeBlock node) can stop the walk before its
+-- code block: Quarto's own filename header replaces the label, as in the CSS.
 return {
-  { CodeBlock = label_blocks }
+  {
+    traverse = "topdown",
+    DecoratedCodeBlock = function(node)
+      if node.filename ~= nil then
+        return node, false
+      end
+    end,
+    CodeBlock = label_blocks,
+  }
 }

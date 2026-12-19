@@ -7,8 +7,11 @@ in every output format.
 In HTML and revealjs it is plain CSS keyed on the class Pandoc already puts
 on every highlighted block (`<pre class="sourceCode r">`), attached by a short
 filter, and nothing is written into the page per block.
-In PDF, Word and the other formats, where no stylesheet applies, the filter
-writes the label as a small line above each block.
+In PDF, Word, EPUB and the other formats, where the stylesheet does not
+apply, the filter writes the label as a small line above each block.
+That path labels any block whose class is in its map, while the CSS needs the
+`sourceCode` class Pandoc adds only to languages it can highlight,
+so a language Pandoc cannot highlight can get a label in PDF but not in HTML.
 In PDF it uses the `needspace` LaTeX package to keep a label on the same page
 as its block.
 It labels executed chunks and plain fences alike, and never labels chunk
