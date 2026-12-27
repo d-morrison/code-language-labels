@@ -21,6 +21,8 @@ pre.quarto::before {
 }
 
 pre.sourceCode.r::before { content: "R"; }
+pre.sourceCode.racket::before { content: "Racket"; }
+pre.sourceCode.scheme::before { content: "Scheme"; }
 pre.sourceCode.python::before { content: "Python"; }
 pre.sourceCode.julia::before { content: "Julia"; }
 pre.sourceCode.stan::before { content: "Stan"; }

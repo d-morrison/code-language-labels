@@ -29,6 +29,14 @@ y = 2
 z = 3;
 ```
 
+```racket
+(define (square x) (* x x))
+```
+
+```scheme
+(define w 4)
+```
+
 ```bash
 quarto add d-morrison/code-language-labels
 ```
