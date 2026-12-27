@@ -111,7 +111,7 @@ if quarto.doc.is_format("html") and not quarto.doc.is_format("epub") then
       Pandoc = function(doc)
         quarto.doc.add_html_dependency({
           name = "code-language-labels",
-          version = "1.2.0",
+          version = "1.2.1",
           stylesheets = { "code-language-labels.css" }
         })
         return doc
