@@ -52,6 +52,29 @@ A Quarto source snippet.
 :::
 ```
 
+## In a panel
+
+```{r}
+#| label: fig-panel
+#| fig-cap: "Two plots side by side"
+#| fig-subcap:
+#|   - "First"
+#|   - "Second"
+#| layout-ncol: 2
+plot(1:3)
+plot(3:1)
+```
+
+::: {layout-ncol=2}
+```r
+x <- 1
+```
+
+```python
+x = 1
+```
+:::
+
 ## Opting out
 
 ```{.python .no-language-label}
